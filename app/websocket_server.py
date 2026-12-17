@@ -6,6 +6,7 @@ from websockets.asyncio.server import serve
 from app.messaging import close_messaging, connect_messaging, publish_message
 from app.subscribers.chat_subscriber import start_chat_subscriber
 from app.subscribers.moderation_subscriber import start_moderation_subscriber
+from app.subscribers.statistics_subscriber import start_statistics_subscriber
 
 HOST = "localhost"
 PORT = 8765
@@ -135,6 +136,9 @@ async def main():
 
         moderation_channel = await start_moderation_subscriber()
         subscriber_channels.append(moderation_channel)
+
+        statistics_channel = await start_statistics_subscriber()
+        subscriber_channels.append(statistics_channel)
 
         async with serve(handle_client, HOST, PORT):
             logging.info(
