@@ -73,32 +73,7 @@ Na aba **Exchanges**, procure `chat.events`. Na aba **Queues**, procure `chat.me
 3. Observe o terminal: o publicador registra o evento e os dois assinantes registram o recebimento com o mesmo ID de evento.
 4. No painel do RabbitMQ, observe as duas filas vinculadas ao exchange `chat.events`.
 
-### Adicionar um novo assinante
-
-O arquivo `app/subscribers/statistics_subscriber.py` é um exemplo independente de novo assinante. Com o RabbitMQ e o chat em execução, abra outro terminal na raiz do projeto e execute:
-
-```bash
-python -m app.subscribers.statistics_subscriber
-```
-
-O novo assinante cria sua própria fila e a vincula ao mesmo exchange. Não é necessário alterar o publicador. Ele receberá os eventos publicados depois que sua fila estiver vinculada.
-
-## Encerramento
-
-- Encerre a aplicação com `Ctrl+C`.
-- Para parar o RabbitMQ:
-
-  ```bash
-  docker compose down
-  ```
-
-Para remover também os dados persistidos pelo container (se houver):
-
-```bash
-docker compose down -v
-```
-
 ## Observações
 
 - A moderação é demonstrativa: verifica os termos definidos em `BLOCKED_TERMS` e registra alertas no terminal. Ela não bloqueia nem remove mensagens do chat.
-- O usuário e a senha definidos no Compose são credenciais locais para desenvolvimento acadêmico. Não devem ser reutilizados em ambientes públicos.
+- O usuário e a senha definidos no Compose são credenciais locais para desenvolvimento.
